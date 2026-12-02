@@ -106,7 +106,10 @@ function render(mode){
  f.innerHTML=T.map((t,i)=>{
   const c=COVERS[t.k];
   const im=c?`<div class="img"><img src="${c.s}" alt="${c.c}"><div class="cap">📎 ${c.c}</div></div>`:'';
-  const rep=t.r.map(r=>`<div class="reply">${commenterAvatar(r[0])}<div><div class="who"><b>${esc(r[0].replace(/_/g,' '))}</b><span>@${esc(r[0])}</span></div><p class="to">Atbild lietotājam @Stenders1714</p><p>${esc(r[1])}</p></div></div>`).join('');
+  const rep=t.r.map((r,j)=>{
+   const isStenders=r[0]==='Stenders1714';
+   const avatar=isStenders?`<div class="av s">${AV}</div>`:commenterAvatar(r[0]);
+   const target=isStenders&&j>0?t.r[j-1][0]:'Stenders1714';
   return `<article><div class="post"><div class="av">${AV}</div><div class="body">
   <div class="who"><b>Gothards Frīdrihs Stenders</b><span>@Stenders1714 · ${t.y}</span></div>
   <div class="txt">${t.x} <span class="tag">${t.h.join(' ')}</span></div>
