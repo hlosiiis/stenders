@@ -110,6 +110,8 @@ function render(mode){
    const isStenders=r[0]==='Stenders1714';
    const avatar=isStenders?`<div class="av s">${AV}</div>`:commenterAvatar(r[0]);
    const target=isStenders&&j>0?t.r[j-1][0]:'Stenders1714';
+   return `<div class="reply">${avatar}<div><div class="who"><b>${esc(r[0].replace(/_/g,' '))}</b><span>@${esc(r[0])}</span></div><p class="to">Atbild lietotājam @${esc(target)}</p><p>${esc(r[1])}</p></div></div>`;
+  }).join('');
   return `<article><div class="post"><div class="av">${AV}</div><div class="body">
   <div class="who"><b>Gothards Frīdrihs Stenders</b><span>@Stenders1714 · ${t.y}</span></div>
   <div class="txt">${t.x} <span class="tag">${t.h.join(' ')}</span></div>
